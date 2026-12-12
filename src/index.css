@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #f5f0e6;
+    font-family: "Plus Jakarta Sans", sans-serif;
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.obsidian-canvas {
+  background-color: #09090b;
+  background-image: radial-gradient(rgba(232, 184, 109, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.ambient-glow {
+  background: radial-gradient(
+    ellipse 70% 45% at 50% -10%,
+    rgba(232, 184, 109, 0.11),
+    rgba(0, 206, 168, 0.04) 45%,
+    transparent 75%
+  );
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  --mx: -999px;
+  --my: -999px;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(232, 184, 109, 0.12),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.shiny-badge {
+  background-image: linear-gradient(
+    110deg,
+    #00cea8 0%,
+    #f5f0e6 35%,
+    #e8b86d 50%,
+    #f5f0e6 65%,
+    #00cea8 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shiny-sweep 4.5s linear infinite;
+}
+
+@keyframes shiny-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+input[type="range"].fintech-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: #272320;
+  outline: none;
+}
+
+input[type="range"].fintech-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #e8b86d;
+  border: 2px solid #09090b;
+  box-shadow: 0 0 0 1px rgba(232, 184, 109, 0.5);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].fintech-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background: #f5f0e6;
+}
+
+input[type="range"].fintech-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #e8b86d;
+  border: 2px solid #09090b;
+  box-shadow: 0 0 0 1px rgba(232, 184, 109, 0.5);
+  cursor: pointer;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  html,
+  body,
+  .obsidian-canvas {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-card {
+    background: #ffffff !important;
+    border: 1px solid #d4d4d8 !important;
+    box-shadow: none !important;
+    color: #000000 !important;
+    break-inside: avoid;
+  }
+
+  .print-text-dark {
+    color: #000000 !important;
+  }
+
+  .print-text-muted {
+    color: #3f3f46 !important;
+  }
+
+  .shiny-badge {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    background-clip: initial !important;
+    color: #000000 !important;
+    animation: none !important;
+  }
+
+  .spotlight-card::before {
+    display: none !important;
+  }
+}
