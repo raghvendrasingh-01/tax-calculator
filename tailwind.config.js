@@ -1,21 +1,44 @@
+/** @type {import('tailwindcss').Config} */
 export default {
   content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        obsidian: "#09090B",
-        bento: "#121110",
-        surface: "#1A1816",
-        bone: "#F5F0E6",
-        muted: "#B8B0A4",
-        emeraldWin: "#00CEA8",
-        amberTax: "#FF7A1A",
-        brass: "#E8B86D",
+        paper: {
+          DEFAULT: "#F3EEE2",
+          light: "#FBF7EE",
+          deep: "#E9E1D0",
+          shade: "#EDE6D6",
+        },
+        ink: {
+          DEFAULT: "#131820",
+          soft: "#3F4753",
+          faint: "#5B6470",
+        },
+        vermilion: {
+          DEFAULT: "#E2542C",
+          deep: "#B83A18",
+        },
+        peacock: {
+          DEFAULT: "#0C7C75",
+          bright: "#14A89E",
+          deep: "#075E59",
+        },
+        marigold: {
+          DEFAULT: "#F0B429",
+          deep: "#8A5A00",
+        },
+        night: {
+          DEFAULT: "#0E141B",
+          2: "#151E28",
+          ink: "#F3EEE2",
+          soft: "#A8A294",
+        },
       },
       fontFamily: {
-        display: ['"Syne"', "sans-serif"],
-        sans: ['"Plus Jakarta Sans"', "sans-serif"],
-        mono: ['"JetBrains Mono"', "monospace"],
+        display: ['"Fraunces"', "Georgia", "serif"],
+        sans: ['"Archivo"', "system-ui", "sans-serif"],
+        mono: ['"IBM Plex Mono"', "ui-monospace", "monospace"],
       },
     },
   },
